@@ -30,109 +30,41 @@ static int  set_temperature = 20; /* temperatura impostata (°C)           */
  * STRINGHE HTML
  * ----------------------------------------------------------------------- */
 
+/* SC-PC-DR: Header HTML minimo, niente CSS esterno */
 char *Basic_inclusion =
-  "<!DOCTYPE html>"
-  "<html>\n"
-  "<head>"
-  "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no\">\n"
-  "<title>CONTROLLO IMPIANTO</title>\n"
-  "<style>\n"
-  "  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;600&display=swap');\n"
-  "  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n"
-  "  html { font-family: 'Exo 2', sans-serif; background: #0d1117; color: #e0e6f0; }\n"
-  "  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center;\n"
-  "         justify-content: center; padding: 30px 16px; background:\n"
-  "         radial-gradient(ellipse at 20% 30%, #0d2a3a 0%, transparent 60%),\n"
-  "         radial-gradient(ellipse at 80% 70%, #1a0d2e 0%, transparent 60%), #0d1117; }\n"
-  "  .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);\n"
-  "          border-radius: 16px; padding: 36px 32px; width: 100%; max-width: 400px;\n"
-  "          box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07); }\n"
-  "  h1 { font-family: 'Share Tech Mono', monospace; font-size: 1.1rem; letter-spacing: 0.18em;\n"
-  "       color: #7ecfff; text-transform: uppercase; margin-bottom: 6px; }\n"
-  "  .subtitle { font-size: 0.75rem; color: #4a6070; letter-spacing: 0.1em; margin-bottom: 32px; }\n"
-  "  .status-row { display: flex; align-items: center; gap: 12px; margin-bottom: 28px;\n"
-  "                padding: 14px 18px; background: rgba(0,0,0,0.25); border-radius: 10px;\n"
-  "                border: 1px solid rgba(255,255,255,0.06); }\n"
-  "  .led { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; transition: all 0.4s ease; }\n"
-  "  .led-on  { background: #22c55e; box-shadow: 0 0 10px 3px #22c55e88, 0 0 0 3px rgba(34,197,94,0.15); }\n"
-  "  .led-off { background: #ef4444; box-shadow: 0 0 10px 3px #ef444488, 0 0 0 3px rgba(239,68,68,0.15); }\n"
-  "  .status-text { font-size: 0.85rem; color: #8899aa; }\n"
-  "  .status-text strong { color: #e0e6f0; font-weight: 600; }\n"
-  "  .section-label { font-size: 0.7rem; letter-spacing: 0.15em; color: #4a6070;\n"
-  "                   text-transform: uppercase; margin-bottom: 10px; }\n"
-  "  .temp-row { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }\n"
-  "  .temp-display { font-family: 'Share Tech Mono', monospace; font-size: 2.4rem;\n"
-  "                  color: #7ecfff; min-width: 80px; text-align: center; line-height: 1; }\n"
-  "  .temp-unit { font-size: 1rem; color: #4a6070; align-self: flex-start; margin-top: 6px; }\n"
-  "  .temp-controls { display: flex; flex-direction: column; gap: 6px; margin-left: auto; }\n"
-  "  .btn-temp { width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(126,207,255,0.25);\n"
-  "              background: rgba(126,207,255,0.08); color: #7ecfff; font-size: 1.3rem;\n"
-  "              cursor: pointer; display: flex; align-items: center; justify-content: center;\n"
-  "              transition: background 0.2s, transform 0.1s; text-decoration: none; }\n"
-  "  .btn-temp:active { background: rgba(126,207,255,0.2); transform: scale(0.94); }\n"
-  "  .btn-power { display: block; width: 100%; padding: 15px; border: none; border-radius: 10px;\n"
-  "               font-family: 'Exo 2', sans-serif; font-size: 1rem; font-weight: 600;\n"
-  "               letter-spacing: 0.08em; cursor: pointer; text-align: center;\n"
-  "               text-decoration: none; transition: all 0.25s ease; }\n"
-  "  .btn-on  { background: linear-gradient(135deg, #16a34a, #22c55e);\n"
-  "             color: #fff; box-shadow: 0 4px 20px rgba(34,197,94,0.35); }\n"
-  "  .btn-on:active  { box-shadow: 0 2px 8px rgba(34,197,94,0.2); transform: translateY(1px); }\n"
-  "  .btn-off { background: linear-gradient(135deg, #7f1d1d, #ef4444);\n"
-  "             color: #fff; box-shadow: 0 4px 20px rgba(239,68,68,0.35); }\n"
-  "  .btn-off:active { box-shadow: 0 2px 8px rgba(239,68,68,0.2); transform: translateY(1px); }\n"
-  "  .divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 24px 0; }\n"
-  "  .footer { margin-top: 20px; font-size: 0.7rem; color: #2a3a4a; letter-spacing: 0.08em; }\n"
-  "</style>\n"
-  "</head>\n"
-  "<body>\n"
-  "<div class=\"card\">\n"
-  "  <h1>ESP8266</h1>\n"
-  "  <p class=\"subtitle\">PANNELLO DI CONTROLLO IMPIANTO</p>\n";
+  "<!DOCTYPE html><html><head>"
+  "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+  "<title>Termostato</title>"
+  "</head><body style='font-family:sans-serif;max-width:280px;padding:16px'>"
+  "<b>TERMOSTATO</b><hr>";
 
-/* Spia verde — impianto in funzione */
+/* SC-PC-DR: Spia verde attiva, rossa sbiadita — impianto ON */
 char *Status_ON =
-  "  <div class=\"status-row\">\n"
-  "    <div class=\"led led-on\"></div>\n"
-  "    <div class=\"status-text\">Impianto: <strong>IN FUNZIONE</strong></div>\n"
-  "  </div>\n";
+  "<p>"
+  "<a href='/impianto_off' style='font-size:32px;text-decoration:none'>&#128994;</a>"
+  "<a href='/impianto_on'  style='font-size:32px;text-decoration:none;opacity:0.25'>&#128308;</a>"
+  "</p>";
 
-/* Spia rossa — impianto spento */
+/* SC-PC-DR: Spia rossa attiva, verde sbiadita — impianto OFF */
 char *Status_OFF =
-  "  <div class=\"status-row\">\n"
-  "    <div class=\"led led-off\"></div>\n"
-  "    <div class=\"status-text\">Impianto: <strong>SPENTO</strong></div>\n"
-  "  </div>\n";
+  "<p>"
+  "<a href='/impianto_on'  style='font-size:32px;text-decoration:none;opacity:0.25'>&#128994;</a>"
+  "<a href='/impianto_off' style='font-size:32px;text-decoration:none'>&#128308;</a>"
+  "</p>";
 
-/*
- * Blocco temperatura — il valore %d viene sostituito con set_temperature
- * tramite snprintf() prima di inviare la pagina.
- */
+/* SC-PC-DR: Riga temperatura con tasti + e - , %d = valore corrente */
 char *Temp_Block_fmt =
-  "  <p class=\"section-label\">Temperatura impostata</p>\n"
-  "  <div class=\"temp-row\">\n"
-  "    <div class=\"temp-display\">%d</div>\n"
-  "    <span class=\"temp-unit\">&#176;C</span>\n"
-  "    <div class=\"temp-controls\">\n"
-  "      <a class=\"btn-temp\" href=\"/temp_up\">&#9650;</a>\n"
-  "      <a class=\"btn-temp\" href=\"/temp_down\">&#9660;</a>\n"
-  "    </div>\n"
-  "  </div>\n"
-  "  <hr class=\"divider\">\n";
+  "<p>Temperatura: <big><b>%d &deg;C</b></big>"
+  " &nbsp;<a href='/temp_up'>[+]</a>"
+  " <a href='/temp_down'>[-]</a></p><hr>";
 
-/* Pulsante SPEGNI (mostrato quando impianto è ON) */
-char *Btn_TurnOFF =
-  "  <a class=\"btn-power btn-off\" href=\"/impianto_off\">&#9646;&#9646; SPEGNI IMPIANTO</a>\n";
-
-/* Pulsante ACCENDI (mostrato quando impianto è OFF) */
-char *Btn_TurnON =
-  "  <a class=\"btn-power btn-on\" href=\"/impianto_on\">&#9654; ACCENDI IMPIANTO</a>\n";
+/* SC-PC-DR: Btn_TurnOFF e Btn_TurnON non servono piu,
+   la spia stessa e il link di controllo */
+char *Btn_TurnOFF = "";
+char *Btn_TurnON  = "";
 
 char *Terminate =
-  "  <p class=\"footer\">ESP8266 &mdash; SISTEMA DI CONTROLLO</p>\n"
-  "</div>\n"
-  "</body>\n"
-  "</html>\n";
-
+  "</body></html>";
 
 /* -----------------------------------------------------------------------
  * ESP_Init
