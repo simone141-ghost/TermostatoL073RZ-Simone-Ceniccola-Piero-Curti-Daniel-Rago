@@ -4,10 +4,9 @@
  *  Created on: Apr 14, 2020
  *      Author: Controllerstech
  *
- *  Modified: aggiunta pagina HTML con controllo temperatura,
- *            accensione/spegnimento impianto e spia LED.
+ *
  */
-
+//PDS Abbiamo modificato tutto questo codice
 #include "UartRingbuffer_multi.h"
 #include "ESP8266_HAL.h"
 #include "stdio.h"
