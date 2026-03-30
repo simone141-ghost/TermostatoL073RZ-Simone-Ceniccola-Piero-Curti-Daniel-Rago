@@ -104,14 +104,7 @@ int main(void)
   MX_USART1_UART_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  char msg1[] = "Sistema base inizializzato correttamente\r\n";
-  HAL_UART_Transmit(&huart2, (uint8_t*)msg1, strlen(msg1), HAL_MAX_DELAY);
 
-
-  ESP_Init("FABLAB-2-4","fablab22");//PDS
-
-  char msg2[] = "BOOT scheda completato, inizio gestione scheda ESP8266\r\n";
-  HAL_UART_Transmit(&huart2, (uint8_t*)msg2, strlen(msg2), HAL_MAX_DELAY);
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -157,7 +150,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  Server_Start();//PDS
+
   }
   /* USER CODE END 3 */
 }
@@ -334,10 +327,16 @@ static void MX_GPIO_Init(void)
 void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
+	char msg1[] = "Sistema base inizializzato correttamente\r\n";//PDS
+	HAL_UART_Transmit(&huart2, (uint8_t*)msg1, strlen(msg1), HAL_MAX_DELAY);//PDS
+	ESP_Init("FABLAB-2-4", "fablab22");//PDS
+	char msg2[] = "BOOT scheda completato, inizio gestione scheda ESP8266\r\n";//PDS
+	HAL_UART_Transmit(&huart2, (uint8_t*)msg2, strlen(msg2), HAL_MAX_DELAY);//PDS
   /* Infinite loop */
   for(;;)
   {
-    osDelay(1);
+      Server_Start();//PDS
+	  osDelay(1);
   }
   /* USER CODE END 5 */
 }
