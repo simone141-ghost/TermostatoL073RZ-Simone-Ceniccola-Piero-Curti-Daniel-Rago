@@ -11,6 +11,7 @@
 #include "ESP8266_HAL.h"
 #include "stdio.h"
 #include "string.h"
+#include <stdlib.h>
 
 extern UART_HandleTypeDef huart1;
 extern UART_HandleTypeDef huart2;
@@ -69,55 +70,70 @@ char *Terminate =
 /* -----------------------------------------------------------------------
  * ESP_Init
  * ----------------------------------------------------------------------- */
-void ESP_Init(char *SSID, char *PASSWD)
+void ESP_Init (char *SSID, char *PASSWD)
 {
-    char data[80];
+	char data[80];
 
-    Ringbuf_init();
+	Ringbuf_init();
 
-    Uart_sendstring("AT+RST\r\n", wifi_uart);
-    Uart_sendstring("RESETTING.", pc_uart);
-    for (int i = 0; i < 5; i++)
-    {
-        Uart_sendstring(".", pc_uart);
-        HAL_Delay(1000);
-    }
+	Uart_sendstring("AT+RST\r\n", wifi_uart);
+	Uart_sendstring("RESETTING.", pc_uart);
+	for (int i=0; i<5; i++)
+	{
+		Uart_sendstring(".", pc_uart);
+		HAL_Delay(1000);
+	}
 
-    Uart_sendstring("AT\r\n", wifi_uart);
-    while (!(Wait_for("AT\r\r\n\r\nOK\r\n", wifi_uart)));
-    Uart_sendstring("AT---->OK\n\n", pc_uart);
+	/********* AT **********/
+	Uart_flush(wifi_uart);
+	Uart_sendstring("AT\r\n", wifi_uart);
+	while(!(Wait_for("OK\r\n", wifi_uart)));
+	Uart_sendstring("AT---->OK\n\n", pc_uart);
 
-    Uart_sendstring("AT+CWMODE=1\r\n", wifi_uart);
-    while (!(Wait_for("AT+CWMODE=1\r\r\n\r\nOK\r\n", wifi_uart)));
-    Uart_sendstring("CW MODE---->1\n\n", pc_uart);
 
-    Uart_sendstring("connecting... to the provided AP\n", pc_uart);
-    sprintf(data, "AT+CWJAP=\"%s\",\"%s\"\r\n", SSID, PASSWD);
-    Uart_sendstring(data, wifi_uart);
-    while (!(Wait_for("WIFI GOT IP\r\n\r\nOK\r\n", wifi_uart)));
-    sprintf(data, "Connected to,\"%s\"\n\n", SSID);
-    Uart_sendstring(data, pc_uart);
+	/********* AT+CWMODE=1 **********/
+	Uart_flush(wifi_uart);
+	Uart_sendstring("AT+CWMODE=1\r\n", wifi_uart);
+	while (!(Wait_for("OK\r\n", wifi_uart)));
+	Uart_sendstring("CW MODE---->1\n\n", pc_uart);
 
-    Uart_sendstring("AT+CIFSR\r\n", wifi_uart);
-    while (!(Wait_for("CIFSR:STAIP,\"", wifi_uart)));
-    while (!(Copy_upto("\"", buffer, wifi_uart)));
-    while (!(Wait_for("OK\r\n", wifi_uart)));
-    int len = strlen(buffer);
-    buffer[len - 1] = '\0';
-    sprintf(data, "IP ADDR: %s\n\n", buffer);
-    Uart_sendstring(data, pc_uart);
 
-    Uart_sendstring("AT+CIPMUX=1\r\n", wifi_uart);
-    while (!(Wait_for("AT+CIPMUX=1\r\r\n\r\nOK\r\n", wifi_uart)));
-    Uart_sendstring("CIPMUX---->OK\n\n", pc_uart);
+	/********* AT+CWJAP="SSID","PASSWD" **********/
+	Uart_flush(wifi_uart);
+	Uart_sendstring("connecting... to the provided AP\n", pc_uart);
+	sprintf (data, "AT+CWJAP=\"%s\",\"%s\"\r\n", SSID, PASSWD);
+	Uart_sendstring(data, wifi_uart);
+	while (!(Wait_for("OK\r\n", wifi_uart)));
+	sprintf (data, "Connected to,\"%s\"\n\n", SSID);
+	Uart_sendstring(data,pc_uart);
 
-    Uart_sendstring("AT+CIPSERVER=1,80\r\n", wifi_uart);
-    while (!(Wait_for("OK\r\n", wifi_uart)));
-    Uart_sendstring("CIPSERVER---->OK\n\n", pc_uart);
 
-    Uart_sendstring("Now Connect to the IP ADDRESS\n\n", pc_uart);
+	/********* AT+CIFSR **********/
+	Uart_flush(wifi_uart);
+	Uart_sendstring("AT+CIFSR\r\n", wifi_uart);
+	while (!(Wait_for("CIFSR:STAIP,\"", wifi_uart)));
+	while (!(Copy_upto("\"",buffer, wifi_uart)));
+	while (!(Wait_for("OK\r\n", wifi_uart)));
+	int len = strlen (buffer);
+	buffer[len-1] = '\0';
+	sprintf (data, "IP ADDR: %s\n\n", buffer);
+	Uart_sendstring(data, pc_uart);
+
+	/********* AT+CIPMUX **********/
+	Uart_flush(wifi_uart);
+	Uart_sendstring("AT+CIPMUX=1\r\n", wifi_uart);
+	while (!(Wait_for("OK\r\n", wifi_uart)));
+	Uart_sendstring("CIPMUX---->OK\n\n", pc_uart);
+
+	/********* AT+CIPSERVER **********/
+	Uart_flush(wifi_uart);
+	Uart_sendstring("AT+CIPSERVER=1,80\r\n", wifi_uart);
+	while (!(Wait_for("OK\r\n", wifi_uart)));
+	Uart_sendstring("CIPSERVER---->OK\n\n", pc_uart);
+
+	Uart_sendstring("Now Connect to the IP ADRESS\n\n", pc_uart);
+
 }
-
 
 /* -----------------------------------------------------------------------
  * Server_Send
@@ -185,13 +201,13 @@ void Server_Handle(char *str, int Link_ID)
     if (strcmp(str, "/impianto_on") == 0)
     {
         impianto_on = 1;
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_SET);
         Uart_sendstring("IMPIANTO: ON\n", pc_uart);
     }
     else if (strcmp(str, "/impianto_off") == 0)
     {
         impianto_on = 0;
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_RESET);
         Uart_sendstring("IMPIANTO: OFF\n", pc_uart);
     }
     else if (strcmp(str, "/temp_up") == 0)
@@ -221,7 +237,7 @@ void Server_Handle(char *str, int Link_ID)
  * ----------------------------------------------------------------------- */
 void Server_Start(void)
 {
-    char buftocopyinto[64] = {0};
+    char buftocopyinto[100] = {0};
     char Link_ID;
 
     while (!(Get_after("+IPD,", 1, &Link_ID, wifi_uart)));
