@@ -30,42 +30,44 @@ static int  set_temperature = 20; /* temperatura impostata (°C)           */
 /* -----------------------------------------------------------------------
  * STRINGHE HTML
  * ----------------------------------------------------------------------- */
-
-/* SC-PC-DR: Header HTML minimo, niente CSS esterno */
 char *Basic_inclusion =
   "<!DOCTYPE html><html><head>"
   "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-  "<title>Termostato</title>"
-  "</head><body style='font-family:sans-serif;max-width:280px;padding:16px'>"
-  "<b>TERMOSTATO</b><hr>";
+  "<title>Termostato</title></head>"
+  "<body style='margin:0;background:#f9fafb;font-family:sans-serif;"
+  "display:flex;justify-content:center;padding:24px'>"
+  "<div style='width:260px;background:#fff;border:1px solid #e5e7eb;"
+  "border-radius:12px;padding:20px'>"
+  "<div style='text-align:center;font-size:11px;letter-spacing:3px;color:#9ca3af'>TERMOSTATO</div>"
+  "<hr style='border:none;border-top:1px solid #f3f4f6;margin:12px 0'>";
 
-/* SC-PC-DR: Spia verde attiva, rossa sbiadita — impianto ON */
 char *Status_ON =
-  "<p>"
-  "<a href='/impianto_off' style='font-size:32px;text-decoration:none'>&#128994;</a>"
-  "<a href='/impianto_on'  style='font-size:32px;text-decoration:none;opacity:0.25'>&#128308;</a>"
-  "</p>";
+  "<div style='text-align:center;margin-bottom:16px'>"
+  "<div style='font-size:11px;color:#9ca3af;letter-spacing:1px;margin-bottom:8px'>IMPIANTO</div>"
+  "<a href='/impianto_off' style='background:#22c55e;color:#fff;padding:6px 16px;"
+  "border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold;margin-right:8px'>ON</a>"
+  "<a href='/impianto_on'  style='background:#f3f4f6;color:#9ca3af;padding:6px 16px;"
+  "border-radius:20px;text-decoration:none;font-size:13px'>OFF</a>"
+  "</div><hr style='border:none;border-top:1px solid #f3f4f6;margin-bottom:16px'>";
 
-/* SC-PC-DR: Spia rossa attiva, verde sbiadita — impianto OFF */
 char *Status_OFF =
-  "<p>"
-  "<a href='/impianto_on'  style='font-size:32px;text-decoration:none;opacity:0.25'>&#128994;</a>"
-  "<a href='/impianto_off' style='font-size:32px;text-decoration:none'>&#128308;</a>"
-  "</p>";
+  "<div style='text-align:center;margin-bottom:16px'>"
+  "<div style='font-size:11px;color:#9ca3af;letter-spacing:1px;margin-bottom:8px'>IMPIANTO</div>"
+  "<a href='/impianto_off' style='background:#f3f4f6;color:#9ca3af;padding:6px 16px;"
+  "border-radius:20px;text-decoration:none;font-size:13px;margin-right:8px'>ON</a>"
+  "<a href='/impianto_on'  style='background:#ef4444;color:#fff;padding:6px 16px;"
+  "border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold'>OFF</a>"
+  "</div><hr style='border:none;border-top:1px solid #f3f4f6;margin-bottom:16px'>";
 
-/* SC-PC-DR: Riga temperatura con tasti + e - , %d = valore corrente */
 char *Temp_Block_fmt =
-  "<p>Temperatura: <big><b>%d &deg;C</b></big>"
-  " &nbsp;<a href='/temp_up'>[+]</a>"
-  " <a href='/temp_down'>[-]</a></p><hr>";
-
-/* SC-PC-DR: Btn_TurnOFF e Btn_TurnON non servono piu,
-   la spia stessa e il link di controllo */
+  "<p>SET: <b>%d&deg;C</b>"
+  " <a href='/temp_up'>[+]</a>"
+  " <a href='/temp_down'>[-]</a></p>";
 char *Btn_TurnOFF = "";
 char *Btn_TurnON  = "";
 
-char *Terminate =
-  "</body></html>";
+char *Terminate = "</div></body></html>";
+
 
 /* -----------------------------------------------------------------------
  * ESP_Init
