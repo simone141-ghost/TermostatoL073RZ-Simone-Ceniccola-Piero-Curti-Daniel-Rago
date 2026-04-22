@@ -1,5 +1,6 @@
 /* USER CODE BEGIN Header */
-/**
+/***
+ * Copia del progetto
   ******************************************************************************
   * @file           : main.c
   * @brief          : Main program body
